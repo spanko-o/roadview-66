@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101315">
+<meta name="description" content="66 组道路视频编辑。同步查看前视原片、编辑成片、参考图与七路侧后方相机实拍。">
+<title>Roadview · 多视角道路编辑</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="gallery.css"><script defer src="gallery.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.6"/><path d="m15.3 15.3 5 5"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9.2 9a2.9 2.9 0 1 1 5.2 1.7c-.8 1.2-2.4 1.2-2.4 3m0 3.2v.1"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7zM19 5v14"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5 9 12l10 7zM5 5v14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.6a1 1 0 0 1 1.5-.85l12 7.4a1 1 0 0 1 0 1.7l-12 7.4a1 1 0 0 1-1.5-.85Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4.3" d="M8 5.5v13m8-13v13"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></symbol>
+<symbol id="i-compare" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M12 4.5v15"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><path d="M4 14v6h6m-6 0 7-7m9-3V4h-6m6 0-7 7"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 1 1 1h14q1 0 1-1v-3"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><rect x="2" y="5.5" width="14" height="13" rx="2.5"/><path d="m16 10 5.5-3v10L16 14"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-5 1 5-5a4.3 4.3 0 0 1 6 6l-3 3m-2-2-5 5a4.3 4.3 0 0 1-6-6l3-3"/></symbol>
+</svg>
+<header class="mast">
+ <div class="brand"><img src="mark.svg" alt="" width="34" height="34"><b>Roadview</b><span>多视角道路编辑</span></div>
+ <nav id="categories" aria-label="场景类别"></nav>
+ <button id="help" class="light" aria-label="查看回放说明"><svg><use href="#i-help"/></svg><span>回放说明</span></button>
+</header>
+<main>
+ <aside class="library">
+  <div class="libhead">
+   <div class="libtop"><b>场景列表</b><span id="total">66 组</span></div>
+   <div class="switch" id="batches" aria-label="批次"></div>
+   <label class="search"><svg><use href="#i-search"/></svg><input id="query" type="search" aria-label="搜索场景" placeholder="搜索名称或编号" autocomplete="off"></label>
+  </div>
+  <div id="list" aria-label="选择场景"></div>
+ </aside>
+ <section id="stage">
+  <div class="heading"><span id="code"></span><h1 id="label">多视角道路编辑</h1>
+   <button class="dl-all" id="downloads"><svg><use href="#i-dl"/></svg>分路下载</button><div class="arrows"><button id="prev" title="上一组" aria-label="上一组"><svg><use href="#i-left"/></svg></button><button id="next" title="下一组" aria-label="下一组"><svg><use href="#i-right"/></svg></button></div>
+  </div>
+  <div id="workspace">
+   <div class="primary">
+    <section id="player" aria-label="视频回放">
+     <div id="modes"></div>
+     <div class="port">
+      <div id="screen"></div>
+      <div id="loading" role="status" hidden>正在载入视频</div>
+      <button id="retry" hidden>视频加载失败，点击重试</button>
+     </div>
+     <div id="bar">
+      <button id="play" aria-label="播放"><svg><use href="#i-play"/></svg></button>
+      <button id="back" title="前一帧" aria-label="前一帧"><svg><use href="#i-prev"/></svg></button>
+      <button id="forward" title="后一帧" aria-label="后一帧"><svg><use href="#i-next"/></svg></button>
+      <input id="line" type="range" aria-label="视频进度" min="0" max="56" step="1" value="0">
+      <output for="line" id="time">01 / 57</output>
+      <select id="rate" aria-label="回放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+      <button id="full" title="全屏" aria-label="全屏"><svg><use href="#i-open"/></svg></button>
+     </div>
+    </section>
+    <div class="foot"><span id="viewInfo"></span><a id="download" class="light" download><svg><use href="#i-dl"/></svg><span>下载当前视频</span></a></div>
+   </div>
+   <aside class="extras">
+    <section class="panel refpanel"><div class="ptitle"><h2>对象参考图</h2><button id="refZoom" class="light" aria-label="放大参考图"><svg><use href="#i-zoom"/></svg></button></div>
+     <button id="reference" aria-label="查看完整参考图"><img id="ref" alt="参考图"></button>
+     <div class="refmeta"><span id="source"></span><a id="refDL" title="下载参考图原图" download><svg><use href="#i-dl"/></svg></a></div>
+    </section>
+    <section class="panel cameras"><div class="ptitle"><h2>实拍机位</h2><small>8 路</small></div>
+     <div id="cams"></div>
+    </section>
+    <section class="actions">
+     <a id="original" download><svg><use href="#i-dl"/></svg>下载原视频</a><a id="edit" download><svg><use href="#i-dl"/></svg>下载成片</a>
+    </section>
+    <button id="twin" hidden><svg><use href="#i-link"/></svg><span></span></button>
+   </aside>
+  </div>
+ </section>
+ <section id="none" hidden><p>没有符合条件的场景</p><button id="reset">查看全部</button></section>
+</main>
+<dialog id="files"><form method="dialog"><button class="close" aria-label="关闭下载"><svg><use href="#i-close"/></svg></button></form><h2>分路下载</h2><p id="fileTitle"></p><div id="fileList"></div></dialog>
+<dialog id="photo"><form method="dialog"><button class="close" aria-label="关闭参考图"><svg><use href="#i-close"/></svg></button></form><img id="large" alt="完整参考图"><div id="byline"></div></dialog>
+<dialog id="guide">
+ <form method="dialog"><button class="close" aria-label="关闭回放说明"><svg><use href="#i-close"/></svg></button></form>
+ <h2>如何查看这 66 组视频</h2>
+ <p>A 批有 48 组，B 批有此前的 18 组。两批中有 7 对共用同一段前视原片，可从「同一原片」切换比较两次编辑。标题说明预期场景。</p>
+ <h3>只有前视经过编辑</h3>
+ <p>九宫格上方正中是编辑成片，中心是前视原片。其余七格均为车载相机实拍，方向以自车为准。点任意画面放大，或切换到「前视对比」并排查看。参考图可点击查看原图。</p>
+ <h3>时间对齐</h3>
+ <p>按照前视 57 帧的拍摄时间，逐帧选取各相机最近的一帧。全批最大相机时间差约 35 毫秒。原始采集约 10 帧/秒，所有视角按编辑成片的 8 帧/秒播放。按空格播放或暂停，用左右方向键逐帧查看。</p>
+ <h3>素材与下载</h3>
+ <p>「下载原视频」提供编辑前的前视输入文件，网页另用兼容浏览器的转码版本。点击「分路下载」可分别下载每路实拍、前视成片、九宫格与参考图。各参考图的出处见图下方，部分图片经过裁切或前景处理。</p>
+ <p>道路实拍来自 <a href="https://www.nuscenes.org/nuplan" target="_blank" rel="noopener noreferrer">nuPlan</a> · Motional AD Inc.，已选段、缩放及转码。用于非商业研究展示，见 <a href="https://www.nuscenes.org/terms-of-use" target="_blank" rel="noopener noreferrer">数据条款</a>。参考图由各自权利人持有。</p>
+</dialog>
+<noscript>请在浏览器中启用 JavaScript 后查看回放。</noscript>
+</body>
+</html>
