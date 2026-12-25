@@ -5,6 +5,7 @@ const cam={L0:'左前',F0:'前视',R0:'右前',L1:'左侧',R1:'右侧',L2:'左�
 const grid=['L0','edit','R0','L1','F0','R1','L2','B0','R2'];
 const modes={all:'九宫格',compare:'前视对比',edit:'编辑成片',F0:'前视原片'};
 const desc={...cam,...modes,orig:'原视频',ref:'参考图'};
+const editions=[['all','全部'],['a','A 批 · 48'],['b','B 批 · 18'],['c','C 近景 · 32']];
 const pad=n=>String(n).padStart(2,'0');
 let rows=[],list=[],current=null,batch='all',cat='all',mode='all',videos=[],seq=0,playing=false,ready=false,frame=0,speed=1,timer,autoresume=false;
 const tag=(name,text,cls)=>{const node=document.createElement(name);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node};
@@ -15,7 +16,9 @@ function url(k,c=current){
  if(k==='orig')return root+c.src+'/original.mp4';
  if(k in cam)return root+c.src+'/'+k+'.mp4';
  const assets={thumb:'thumb.webp',ref:'ref.png',small:'ref.webp',poster:'poster.webp',all:'all.mp4',edit:'edit.mp4'};
- return root+c.id+'/'+assets[k];
+ // C reuses the matching A reference. All camera paths already share the source ID.
+ const owner=(k==='small'||k==='ref')&&c.id[0]==='c'?c.pair:c.id;
+ return root+owner+'/'+assets[k];
 }
 function dl(a,k){
  a.href=url(k);
@@ -34,7 +37,7 @@ function files(){
 }
 function filter(resetScroll=false){
  const s=$('query').value.trim().toLowerCase();
- const matches=c=>!s||(c.label+c.id+kinds[c.kind]).toLowerCase().includes(s);
+ const matches=c=>!s||(c.label+c.id+kinds[c.kind]+(c.id[0]==='c'?'近景':'')).toLowerCase().includes(s);
  const scope=rows.filter(c=>batch==='all'||c.id[0]===batch);
  if(!scope.some(c=>cat==='all'||c.kind===cat))cat='all';
  const selected=scope.filter(c=>cat==='all'||c.kind===cat);
@@ -45,14 +48,14 @@ function filter(resetScroll=false){
   b.disabled=num===0;b.dataset.kind=k;b.setAttribute('aria-pressed',String(k===cat));b.append(tag('span',num));return b;
  });
  $('categories').replaceChildren(...cats);
- $('batches').replaceChildren(...[['all','全部'],['a','A 批 · 48'],['b','B 批 · 18']].map(([k,name])=>{
+ $('batches').replaceChildren(...editions.map(([k,name])=>{
   const b=btn(name,()=>{batch=k;filter(true)});b.dataset.batch=k;b.setAttribute('aria-pressed',String(k===batch));return b;
  }));
  $('list').replaceChildren(...list.map(c=>{
   const b=btn(null,()=>{select(c,true);if(matchMedia('(max-width:820px)').matches)window.scrollTo({top:0,behavior:'smooth'})},'entry');
   b.dataset.id=c.id;b.title=c.label;
   const t=tag('img');t.loading='lazy';t.decoding='async';t.src=url('thumb',c);t.alt='';
-  const label=tag('div');label.append(tag('small',c.id.toUpperCase()+'  ·  '+kinds[c.kind]),tag('b',c.label));b.append(t,label);return b;
+  const label=tag('div');label.append(tag('small',c.id.toUpperCase()+'  ·  '+kinds[c.kind]+(c.id[0]==='c'?' · 近景':'')),tag('b',c.label));b.append(t,label);return b;
  }));
  if(resetScroll)$('list').scrollTop=0;
  $('stage').hidden=!list.length;$('none').hidden=!!list.length;
@@ -60,7 +63,7 @@ function filter(resetScroll=false){
  $('prev').disabled=$('next').disabled=list.length<2;
  if(!list.includes(current))select(list[0],true);
  else if(!videos.length)select(current,true);
- else highlight();
+ else {highlight();syncLocation();}
 }
 function highlight(){
  for(const el of $('list').children)el.setAttribute('aria-current',String(el.dataset.id===current.id));
@@ -70,10 +73,21 @@ function highlight(){
    if(br.bottom>r.bottom||br.top<r.top)box.scrollTop+=br.top-r.top-(r.height-br.height)*.45;}
  }
 }
-function select(row,autoplay=true){
+function syncLocation(){
+ const u=new URL(location.href);
+ if(batch==='all')u.searchParams.delete('batch');
+ else u.searchParams.set('batch',batch);
+ u.searchParams.set('case',current.id);
+ if(location.href!==u.href)history.replaceState({},'',u);
+}
+function variantFor(row){
+ const id=row.id[0]==='c'?row.pair:row.id[0]==='a'?'c'+row.id.slice(1):null;
+ return rows.find(c=>c.id===id&&c.src===row.src);
+}
+function select(row,autoplay=true,at=0){
  current=row;highlight();
  const code=row.id.toUpperCase();
- $('code').textContent=code;$('label').textContent=row.label;
+ $('code').textContent=code;$('label').textContent=(row.id[0]==='c'?'近景 · ':'')+row.label;
  document.title=code+' · '+row.label+' | Roadview';
  $('ref').src=url('small');$('ref').alt=row.label+'参考图';
  dl($('original'),'orig');dl($('edit'),'edit');dl($('refDL'),'ref');
@@ -82,10 +96,21 @@ function select(row,autoplay=true){
  $('byline').replaceChildren(credit(c));
  if(c.author)$('byline').append(' · '+c.author);
  if(c.license)$('byline').append(' · '+c.license);
- $('twin').hidden=!row.pair;
- if(row.pair)$('twin').querySelector('span').textContent='同一原片 · 查看 '+row.pair.toUpperCase();
- const u=new URL(location.href);u.searchParams.set('case',row.id);history.replaceState({},'',u);
- playMode(mode,0,autoplay);
+ // Preserve the historical A/B links, even when the same A also has a closer edit.
+ $('twin').hidden=!row.pair||row.id[0]==='c';
+ if(!$('twin').hidden)$('twin').querySelector('span').textContent='同一原片 · 查看 '+row.pair.toUpperCase();
+ const peer=variantFor(row),link=$('variant');
+ link.hidden=!peer;
+ if(peer){
+  link.href='?batch='+peer.id[0]+'&case='+peer.id;
+  link.dataset.variant=peer.id;
+  link.querySelector('span').textContent=(peer.id[0]==='c'?'看近景 ':'看原版 ')+peer.id.toUpperCase();
+  link.title='在同一帧切换到 '+peer.id.toUpperCase();
+ }else{
+  link.removeAttribute('href');delete link.dataset.variant;
+ }
+ syncLocation();
+ playMode(mode,at,autoplay);
 }
 function credit(c){
  if(c.url&&/^https?:\/\//.test(c.url)){
@@ -150,7 +175,7 @@ function controls(){
  $('cams').replaceChildren(...cams);
  const d=mode==='compare'?'edit':mode;
  dl($('download'),d);$('download').querySelector('span').textContent='下载'+desc[d];
- $('viewInfo').textContent=mode==='all'?'8 路实拍 + 1 路编辑 · 点画面放大':mode==='compare'?'左侧原片 · 右侧成片 · 8 fps':mode==='edit'?'前视成片 · 832 × 480 · 8 fps':cam[mode]+'实拍  ·  CAM_'+mode+'  ·  8 fps';
+ $('viewInfo').textContent=mode==='all'?'上方正中为前视成片 · 其余 8 路实拍':mode==='compare'?'左侧原片 · 右侧成片 · 8 fps':mode==='edit'?'前视成片 · 832 × 480 · 8 fps':cam[mode]+'实拍  ·  CAM_'+mode+'  ·  8 fps';
 }
 function playMode(k,at,go){
  const g=++seq;
@@ -207,6 +232,15 @@ $('play').onclick=toggle;$('retry').onclick=()=>playMode(mode,frame,true);
 $('query').oninput=()=>filter(true);
 function reset(){cat=batch='all';$('query').value='';filter(true)}
 $('reset').onclick=reset;
+$('variant').onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+ const peer=variantFor(current);
+ if(!peer)return;
+ e.preventDefault();
+ const at=frame,go=playing;
+ current=peer;batch=peer.id[0];$('query').value='';
+ filter(true);select(peer,go,at);
+};
 $('twin').onclick=()=>{current=rows.find(r=>r.id===current.pair);reset();select(current)};
 $('full').onclick=async()=>{
  const p=$('player');
@@ -222,10 +256,14 @@ document.addEventListener('keydown',e=>{
 });
 (async()=>{
  try{
-  const r=await fetch('data.json');if(!r.ok)throw Error('index');
-  rows=await r.json();if(rows.length!==66)throw Error('cases');
-  const id=(new URL(location.href).searchParams.get('case')||'').toLowerCase();
-  current=rows.find(row=>row.id===id)||rows[0];
+  const r=await fetch('data.json?v=98-1',{cache:'no-cache'});if(!r.ok)throw Error('index');
+  rows=await r.json();if(rows.length!==98)throw Error('cases');
+  const params=new URL(location.href).searchParams;
+  const id=(params.get('case')||'').toLowerCase();
+  const requested=(params.get('batch')||'').toLowerCase();
+  batch=editions.some(([key])=>requested===key)?requested:'all';
+  const scope=rows.filter(c=>batch==='all'||c.id[0]===batch);
+  current=scope.find(row=>row.id===id)||scope[0];
   filter();tick();
  }catch(e){$('label').textContent='场景加载失败，请刷新重试';console.error(e)}
 })();

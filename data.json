@@ -1516,5 +1516,741 @@
    "source": "Geotechpedia",
    "url": "https://geotechpedia.com/Equipment/Show/1202/Cold-milling-machine-W100F-W100Fi"
   }
+ },
+ {
+  "id": "c01",
+  "src": "r01",
+  "kind": "animal",
+  "label": "黑马向左横穿",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.771,
+   "R0": 8.039,
+   "L1": 34.771,
+   "R1": 15.02,
+   "L2": 30.279,
+   "B0": 25.02,
+   "R2": 19.791
+  },
+  "pair": "a01",
+  "credit": {
+   "author": "OliverSeitz",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:WM_Nafis_-_Arabian_horse.jpg"
+  }
+ },
+ {
+  "id": "c04",
+  "src": "r04",
+  "kind": "animal",
+  "label": "雄鹿向右过路",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.76,
+   "R0": 8.038,
+   "L1": 34.771,
+   "R1": 15.009,
+   "L2": 30.293,
+   "B0": 25.023,
+   "R2": 19.795
+  },
+  "pair": "a04",
+  "credit": {
+   "author": "",
+   "license": "",
+   "source": "Animal Kingdom · 姿态标注图像",
+   "url": "https://sutdcv.github.io/Animal-Kingdom"
+  }
+ },
+ {
+  "id": "c06",
+  "src": "r06",
+  "kind": "animal",
+  "label": "双峰驼向右缓行",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.768,
+   "R0": 8.041,
+   "L1": 34.771,
+   "R1": 15.009,
+   "L2": 30.286,
+   "B0": 25.023,
+   "R2": 19.784
+  },
+  "pair": "a06",
+  "credit": {
+   "author": "",
+   "license": "CC BY-NC 4.0",
+   "source": "DAVIS 2017 · camel",
+   "url": "http://davischallenge.org/challenge2017/index.html"
+  }
+ },
+ {
+  "id": "c07",
+  "src": "r07",
+  "kind": "animal",
+  "label": "大象向左横穿",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.762,
+   "R0": 8.049,
+   "L1": 34.77,
+   "R1": 15.02,
+   "L2": 30.289,
+   "B0": 25.02,
+   "R2": 19.801
+  },
+  "pair": "a07",
+  "credit": {
+   "author": "Felix Andrews ( Floybix )",
+   "license": "CC BY-SA 3.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Elephant_side-view_Kruger.jpg"
+  }
+ },
+ {
+  "id": "c08",
+  "src": "r08",
+  "kind": "animal",
+  "label": "长颈鹿向右横穿",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.764,
+   "R0": 8.037,
+   "L1": 35.139,
+   "R1": 15.02,
+   "L2": 30.661,
+   "B0": 25.389,
+   "R2": 19.803
+  },
+  "pair": "a08",
+  "credit": {
+   "author": "Timothy A. Gonsalves",
+   "license": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Giraffe_Standing_Lupande_Zambia_Jul23_A7C_06176.jpg"
+  }
+ },
+ {
+  "id": "c09",
+  "src": "r09",
+  "kind": "animal",
+  "label": "黑白山羊向左过路",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.727,
+   "R0": 8.079,
+   "L1": 34.771,
+   "R1": 15.014,
+   "L2": 30.338,
+   "B0": 25.019,
+   "R2": 19.848
+  },
+  "pair": "a09",
+  "credit": {
+   "author": "",
+   "license": "",
+   "source": "Animal Kingdom · 姿态标注图像",
+   "url": "https://sutdcv.github.io/Animal-Kingdom"
+  }
+ },
+ {
+  "id": "c10",
+  "src": "r10",
+  "kind": "animal",
+  "label": "灰狼向右穿行",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.773,
+   "R0": 8.037,
+   "L1": 34.768,
+   "R1": 15.014,
+   "L2": 30.286,
+   "B0": 25.017,
+   "R2": 19.782
+  },
+  "pair": "a10",
+  "credit": {
+   "author": "",
+   "license": "",
+   "source": "Animal Kingdom · 姿态标注图像",
+   "url": "https://sutdcv.github.io/Animal-Kingdom"
+  }
+ },
+ {
+  "id": "c11",
+  "src": "r11",
+  "kind": "animal",
+  "label": "红棕色家猪向左过路",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.719,
+   "R0": 8.079,
+   "L1": 35.231,
+   "R1": 15.019,
+   "L2": 30.791,
+   "B0": 25.48,
+   "R2": 19.832
+  },
+  "pair": "a11",
+  "credit": {
+   "author": "Caroline Ford",
+   "license": "CC BY-SA 3.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Mudchute_farm_pig_side.jpg"
+  }
+ },
+ {
+  "id": "c14",
+  "src": "r14",
+  "kind": "site",
+  "label": "供水管线检修围栏",
+  "offset": {
+   "F0": 0.0,
+   "L0": 8.144,
+   "R0": 8.032,
+   "L1": 34.768,
+   "R1": 15.014,
+   "L2": 30.282,
+   "B0": 25.018,
+   "R2": 19.788
+  },
+  "pair": "a14",
+  "credit": {
+   "author": "Chris Morgan",
+   "license": "CC BY-SA 2.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Road_repairs_after_water_main_leak_-_geograph.org.uk_-_6291548.jpg"
+  }
+ },
+ {
+  "id": "c15",
+  "src": "r15",
+  "kind": "site",
+  "label": "挖装机与圆形临时标志",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.729,
+   "R0": 8.076,
+   "L1": 34.769,
+   "R1": 15.02,
+   "L2": 30.33,
+   "B0": 25.02,
+   "R2": 19.843
+  },
+  "pair": "a15",
+  "credit": {
+   "author": "Globetrotter19",
+   "license": "CC BY-SA 3.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:JCB_backhoe_loader_with_hydraulic_breaker,_2019_Szigetszentmiklós.jpg"
+  }
+ },
+ {
+  "id": "c17",
+  "src": "r17",
+  "kind": "site",
+  "label": "路面裂缝灌缝作业",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.741,
+   "R0": 8.04,
+   "L1": 35.196,
+   "R1": 15.446,
+   "L2": 30.736,
+   "B0": 25.446,
+   "R2": 20.249
+  },
+  "pair": "a17",
+  "credit": {
+   "author": "",
+   "license": "",
+   "source": "Asphalt Industries",
+   "url": "https://www.asphaltindustries.net/gallery"
+  }
+ },
+ {
+  "id": "c18",
+  "src": "r18",
+  "kind": "site",
+  "label": "右绕行箭头与折叠路障",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.723,
+   "R0": 8.081,
+   "L1": 34.77,
+   "R1": 15.02,
+   "L2": 30.324,
+   "B0": 25.02,
+   "R2": 19.837
+  },
+  "pair": "a18",
+  "credit": {
+   "author": "",
+   "license": "",
+   "source": "Prime Traffic Control",
+   "url": "https://primetcinc.com/equipment"
+  }
+ },
+ {
+  "id": "c21",
+  "src": "r21",
+  "kind": "site",
+  "label": "摊铺机后平台作业",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.783,
+   "R0": 8.015,
+   "L1": 34.778,
+   "R1": 15.01,
+   "L2": 30.279,
+   "B0": 25.009,
+   "R2": 19.773
+  },
+  "pair": "a21",
+  "credit": {
+   "author": "",
+   "license": "",
+   "source": "Vaughan Sealcoating",
+   "url": "https://www.vaughansealcoatingnj.com/gallery"
+  }
+ },
+ {
+  "id": "c22",
+  "src": "r22",
+  "kind": "site",
+  "label": "检修车尾与盘管作业点",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.779,
+   "R0": 8.028,
+   "L1": 35.159,
+   "R1": 14.995,
+   "L2": 30.272,
+   "B0": 24.995,
+   "R2": 19.779
+  },
+  "pair": "a22",
+  "credit": {
+   "author": "",
+   "license": "",
+   "source": "Allied / All City",
+   "url": "https://alliedallcityinc.com/job-photos/"
+  }
+ },
+ {
+  "id": "c23",
+  "src": "r23",
+  "kind": "site",
+  "label": "履带挖掘机与土方作业",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.773,
+   "R0": 8.03,
+   "L1": 34.77,
+   "R1": 15.02,
+   "L2": 30.276,
+   "B0": 25.02,
+   "R2": 19.787
+  },
+  "pair": "a23",
+  "credit": {
+   "author": "Artaxerxes",
+   "license": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Caterpillar_excavator_Main_Street_downtown_Montpelier_VT_September_2018.jpg"
+  }
+ },
+ {
+  "id": "c24",
+  "src": "r24",
+  "kind": "site",
+  "label": "带黄灯的拼接施工围挡",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.753,
+   "R0": 8.059,
+   "L1": 34.77,
+   "R1": 15.024,
+   "L2": 30.303,
+   "B0": 25.022,
+   "R2": 19.816
+  },
+  "pair": "a24",
+  "credit": {
+   "author": "Triplec85",
+   "license": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:2022-09-01_Straßenbaustelle_Laurentiusbergstraße_Tauberbischofsheim.jpg"
+  }
+ },
+ {
+  "id": "c27",
+  "src": "r27",
+  "kind": "machine",
+  "label": "吊臂收拢的汽车起重机",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.734,
+   "R0": 8.497,
+   "L1": 35.218,
+   "R1": 15.469,
+   "L2": 30.766,
+   "B0": 25.469,
+   "R2": 20.279
+  },
+  "pair": "a27",
+  "credit": {
+   "author": "",
+   "license": "",
+   "source": "TruckPort",
+   "url": "https://www.truckport.pl/liebherr-ltm-1070-4-2-dzwig-samojezdny%2Cprod%2C3%2C33887.php"
+  }
+ },
+ {
+  "id": "c28",
+  "src": "r28",
+  "kind": "machine",
+  "label": "带三角反光牌的平地机",
+  "offset": {
+   "F0": 0.0,
+   "L0": 8.194,
+   "R0": 8.022,
+   "L1": 34.77,
+   "R1": 15.02,
+   "L2": 30.284,
+   "B0": 25.025,
+   "R2": 19.784
+  },
+  "pair": "a28",
+  "credit": {
+   "author": "",
+   "license": "",
+   "source": "GovAuction",
+   "url": "https://www.govauction.com/events/listing/3529/2000-caterpillar-140h-motor-grader"
+  }
+ },
+ {
+  "id": "c30",
+  "src": "r30",
+  "kind": "machine",
+  "label": "黄护栏市政罐车",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.735,
+   "R0": 8.051,
+   "L1": 34.77,
+   "R1": 15.024,
+   "L2": 30.291,
+   "B0": 25.022,
+   "R2": 19.804
+  },
+  "pair": "a30",
+  "credit": {
+   "author": "",
+   "license": "",
+   "source": "PRC Vehicles",
+   "url": "https://prcvehicles.com/car/water-sprinkler-trucks/245.html"
+  }
+ },
+ {
+  "id": "c31",
+  "src": "r31",
+  "kind": "machine",
+  "label": "伸缩臂叉装机斜停",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.727,
+   "R0": 8.089,
+   "L1": 34.778,
+   "R1": 15.011,
+   "L2": 30.336,
+   "B0": 25.009,
+   "R2": 19.834
+  },
+  "pair": "a31",
+  "credit": {
+   "author": "Gary Townsend",
+   "license": "",
+   "source": "YouTube · 视频截图",
+   "url": "https://www.youtube.com/watch?v=IHNmmXe_xHQ"
+  }
+ },
+ {
+  "id": "c32",
+  "src": "r32",
+  "kind": "machine",
+  "label": "轮式装载机低位收斗",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.724,
+   "R0": 8.083,
+   "L1": 35.19,
+   "R1": 15.02,
+   "L2": 30.769,
+   "B0": 25.02,
+   "R2": 19.836
+  },
+  "pair": "a32",
+  "credit": {
+   "author": "Integrated Machinery, Inc.",
+   "license": "",
+   "source": "YouTube · 视频截图",
+   "url": "https://www.youtube.com/watch?v=KqTTzp5QsdM"
+  }
+ },
+ {
+  "id": "c34",
+  "src": "r34",
+  "kind": "machine",
+  "label": "履带式滑移装载机",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.75,
+   "R0": 8.035,
+   "L1": 34.767,
+   "R1": 15.019,
+   "L2": 30.301,
+   "B0": 25.018,
+   "R2": 19.801
+  },
+  "pair": "a34",
+  "credit": {
+   "author": "",
+   "license": "",
+   "source": "John Deere",
+   "url": "https://www.deere.com/en-us/industries/construction/compact-equipment"
+  }
+ },
+ {
+  "id": "c35",
+  "src": "r35",
+  "kind": "machine",
+  "label": "橙色履带式碎枝车",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.772,
+   "R0": 8.028,
+   "L1": 34.768,
+   "R1": 15.014,
+   "L2": 30.278,
+   "B0": 25.017,
+   "R2": 19.775
+  },
+  "pair": "a35",
+  "credit": {
+   "author": "",
+   "license": "",
+   "source": "FTH Hire Group",
+   "url": "https://www.fthhiregroup.co.uk/hire-products/plant-hire/dumpers/3-tonne-dumper-swivel-tip"
+  }
+ },
+ {
+  "id": "c36",
+  "src": "r36",
+  "kind": "machine",
+  "label": "长输送臂路面铣刨机",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.728,
+   "R0": 8.078,
+   "L1": 35.205,
+   "R1": 15.02,
+   "L2": 30.331,
+   "B0": 25.02,
+   "R2": 19.843
+  },
+  "pair": "a36",
+  "credit": {
+   "author": "",
+   "license": "",
+   "source": "Geotechpedia",
+   "url": "https://geotechpedia.com/Equipment/Show/1202/Cold-milling-machine-W100F-W100Fi"
+  }
+ },
+ {
+  "id": "c37",
+  "src": "r37",
+  "kind": "person",
+  "label": "反光制服交警挥白手套示停",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.757,
+   "R0": 8.034,
+   "L1": 35.15,
+   "R1": 15.009,
+   "L2": 30.286,
+   "B0": 25.023,
+   "R2": 19.792
+  },
+  "pair": "a37",
+  "credit": {
+   "author": "",
+   "license": "",
+   "source": "交警现场照片（原网页未核实）",
+   "url": ""
+  }
+ },
+ {
+  "id": "c38",
+  "src": "r38",
+  "kind": "person",
+  "label": "白背心行人举掌拦车",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.773,
+   "R0": 8.039,
+   "L1": 35.186,
+   "R1": 15.009,
+   "L2": 30.287,
+   "B0": 25.022,
+   "R2": 19.786
+  },
+  "pair": "a38",
+  "credit": {
+   "author": "Motional AD Inc.",
+   "license": "CC BY-NC-SA 4.0",
+   "source": "nuPlan · 道路实拍裁图",
+   "url": ""
+  }
+ },
+ {
+  "id": "c40",
+  "src": "r40",
+  "kind": "person",
+  "label": "深蓝上衣白裤行人挥手示停",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.78,
+   "R0": 8.032,
+   "L1": 34.768,
+   "R1": 15.014,
+   "L2": 30.282,
+   "B0": 25.018,
+   "R2": 19.778
+  },
+  "pair": "a40",
+  "credit": {
+   "author": "Motional AD Inc.",
+   "license": "CC BY-NC-SA 4.0",
+   "source": "nuPlan · 道路实拍裁图",
+   "url": ""
+  }
+ },
+ {
+  "id": "c41",
+  "src": "r41",
+  "kind": "person",
+  "label": "亮黄背心交警举掌拦停",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.763,
+   "R0": 8.05,
+   "L1": 34.77,
+   "R1": 15.02,
+   "L2": 30.297,
+   "B0": 25.02,
+   "R2": 19.809
+  },
+  "pair": "a41",
+  "credit": {
+   "author": "",
+   "license": "",
+   "source": "交警现场照片（原网页未核实）",
+   "url": ""
+  }
+ },
+ {
+  "id": "c43",
+  "src": "r43",
+  "kind": "person",
+  "label": "深蓝制服警员挥手示停",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.76,
+   "R0": 8.029,
+   "L1": 35.108,
+   "R1": 15.009,
+   "L2": 30.638,
+   "B0": 25.36,
+   "R2": 20.12
+  },
+  "pair": "a43",
+  "credit": {
+   "author": "Tobias Kleinlercher / Wikipedia",
+   "license": "CC BY-SA 3.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Policeman_of_the_SFPD_-_San_Francisco.JPG"
+  }
+ },
+ {
+  "id": "c44",
+  "src": "r44",
+  "kind": "person",
+  "label": "浅色短袖行人举手拦停",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.757,
+   "R0": 8.056,
+   "L1": 34.771,
+   "R1": 15.02,
+   "L2": 30.296,
+   "B0": 25.02,
+   "R2": 19.809
+  },
+  "pair": "a44",
+  "credit": {
+   "author": "Motional AD Inc.",
+   "license": "CC BY-NC-SA 4.0",
+   "source": "nuPlan · 道路实拍裁图",
+   "url": ""
+  }
+ },
+ {
+  "id": "c47",
+  "src": "r47",
+  "kind": "person",
+  "label": "橘黄头盔消防员举掌示停",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.745,
+   "R0": 8.042,
+   "L1": 35.144,
+   "R1": 15.02,
+   "L2": 30.306,
+   "B0": 25.02,
+   "R2": 19.819
+  },
+  "pair": "a47",
+  "credit": {
+   "author": "Jm Verastigue",
+   "license": "CC0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Firefighter_2.jpg"
+  }
+ },
+ {
+  "id": "c48",
+  "src": "r48",
+  "kind": "person",
+  "label": "白衣短裤行人挥手拦车",
+  "offset": {
+   "F0": 0.0,
+   "L0": 7.759,
+   "R0": 8.038,
+   "L1": 34.771,
+   "R1": 15.009,
+   "L2": 30.289,
+   "B0": 25.022,
+   "R2": 19.787
+  },
+  "pair": "a48",
+  "credit": {
+   "author": "Motional AD Inc.",
+   "license": "CC BY-NC-SA 4.0",
+   "source": "nuPlan · 道路实拍裁图",
+   "url": ""
+  }
  }
 ]

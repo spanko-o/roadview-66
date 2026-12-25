@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101315">
-<meta name="description" content="66 组道路视频编辑。同步查看前视原片、编辑成片、参考图与七路侧后方相机实拍。">
+<meta name="description" content="98 组道路视频编辑。同步查看前视原片、编辑成片、参考图与七路侧后方相机实拍。">
 <title>Roadview · 多视角道路编辑</title>
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="gallery.css"><script defer src="gallery.js"></script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="gallery.css?v=98-1"><script defer src="gallery.js?v=98-1"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -35,7 +35,7 @@
 <main>
  <aside class="library">
   <div class="libhead">
-   <div class="libtop"><b>场景列表</b><span id="total">66 组</span></div>
+   <div class="libtop"><b>场景列表</b><span id="total">98 组</span></div>
    <div class="switch" id="batches" aria-label="批次"></div>
    <label class="search"><svg><use href="#i-search"/></svg><input id="query" type="search" aria-label="搜索场景" placeholder="搜索名称或编号" autocomplete="off"></label>
   </div>
@@ -64,7 +64,7 @@
       <button id="full" title="全屏" aria-label="全屏"><svg><use href="#i-open"/></svg></button>
      </div>
     </section>
-    <div class="foot"><span id="viewInfo"></span><a id="download" class="light" download><svg><use href="#i-dl"/></svg><span>下载当前视频</span></a></div>
+    <div class="foot"><span id="viewInfo"></span><a id="variant" hidden><svg><use href="#i-compare"/></svg><span></span></a><a id="download" class="light" download><svg><use href="#i-dl"/></svg><span>下载当前视频</span></a></div>
    </div>
    <aside class="extras">
     <section class="panel refpanel"><div class="ptitle"><h2>对象参考图</h2><button id="refZoom" class="light" aria-label="放大参考图"><svg><use href="#i-zoom"/></svg></button></div>
@@ -87,10 +87,10 @@
 <dialog id="photo"><form method="dialog"><button class="close" aria-label="关闭参考图"><svg><use href="#i-close"/></svg></button></form><img id="large" alt="完整参考图"><div id="byline"></div></dialog>
 <dialog id="guide">
  <form method="dialog"><button class="close" aria-label="关闭回放说明"><svg><use href="#i-close"/></svg></button></form>
- <h2>如何查看这 66 组视频</h2>
- <p>A 批有 48 组，B 批有此前的 18 组。两批中有 7 对共用同一段前视原片，可从「同一原片」切换比较两次编辑。标题说明预期场景。</p>
+ <h2>如何查看这 98 组视频</h2>
+ <p>A 批有 48 组，B 批有 18 组，C 批有 32 组近景。C 批沿用 A 批的原片、参考图和编号，把目标放在离自车更近的位置。点击播放器下方的「看近景」或「看原版」可以在同一帧切换。A、B 两批另有 7 对共享原片，可从「同一原片」切换比较。标题说明预期场景。</p>
  <h3>只有前视经过编辑</h3>
- <p>九宫格上方正中是编辑成片，中心是前视原片。其余七格均为车载相机实拍，方向以自车为准。点任意画面放大，或切换到「前视对比」并排查看。参考图可点击查看原图。</p>
+ <p>九宫格上方正中是编辑成片，中心是前视原片。其余七格均为车载相机实拍，方向以自车为准。新加入的目标只在编辑后的前视中出现。点任意画面放大，或切换到「前视对比」并排查看。参考图可点击查看原图。</p>
  <h3>时间对齐</h3>
  <p>按照前视 57 帧的拍摄时间，逐帧选取各相机最近的一帧。全批最大相机时间差约 35 毫秒。原始采集约 10 帧/秒，所有视角按编辑成片的 8 帧/秒播放。按空格播放或暂停，用左右方向键逐帧查看。</p>
  <h3>素材与下载</h3>
